@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P = NP? – Das größte ungelöste Rätsel der Informatik</title>
+  <meta name="description" content="Interaktive 3D-Präsentation zu P vs. NP mit dem Knobel-Einstieg Viererlei Schweine, Algorithmus-Backtracking, Passwort-Explosion und gesellschaftlichen Konsequenzen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-rail" aria-hidden="true">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+
+  <div class="deck-shell">
+    <header class="deck-topbar">
+      <div class="deck-brand">
+        <span class="brand-mark">P = NP?</span>
+        <span>Informatik-Präsentation · Millennium-Problem</span>
+      </div>
+
+      <nav class="deck-controls" aria-label="Foliensteuerung">
+        <button id="btn-prev-slide" class="nav-btn" title="Vorherige Folie (←)">← Zurück</button>
+        <span id="slide-counter" class="slide-counter">01 / 08</span>
+        <button id="btn-next-slide" class="nav-btn" title="Nächste Folie (→ / Leertaste)">Weiter →</button>
+        <button id="btn-overview" class="nav-btn" title="Folien-Übersicht (O)">Übersicht (O)</button>
+        <button id="btn-notes" class="nav-btn" title="Vortragsnotizen (N)">Notizen (N)</button>
+        <button id="btn-fullscreen" class="nav-btn" title="Vollbild (F)">Vollbild (F)</button>
+      </nav>
+    </header>
+
+    <main id="slides-viewport" class="slides-viewport">
+      <!-- SLIDE 1: TITEL & BEDEUTUNG -->
+      <section class="slide is-active" data-slide="0" aria-label="Folie 1: Titel und Bedeutung">
+        <div class="slide-inner">
+          <div class="split-grid wide-left">
+            <div class="stack" style="justify-content: center;">
+              <div>
+                <div class="kicker">01 / DAS MILLENNIUM-PROBLEM</div>
+                <h1>P = NP?</h1>
+                <p class="lead" style="margin-top: 0.55rem;">
+                  Das berühmteste ungelöste Problem der Informatik — eines der sieben Millennium-Probleme mit <strong>1.000.000&nbsp;$</strong> Preisgeld.
+                </p>
+              </div>
+
+              <blockquote class="hero-quote">
+                „Wenn ein Computer die Lösung für ein Problem schnell überprüfen kann — kann er sie dann auch genauso schnell finden?“
+              </blockquote>
+
+              <div class="stat-row">
+                <div class="stat-tile">
+                  <div class="stat-val" style="color: var(--gold-amber);">1 Mio. $</div>
+                  <div class="stat-lbl">Preisgeld (Clay Institute)</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-val" style="color: var(--np-red);">Sicherheit</div>
+                  <div class="stat-lbl">Passwörter &amp; Online-Banking</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-val" style="color: var(--verify-emerald);">Durchbruch</div>
+                  <div class="stat-lbl">Medizin &amp; Flugpläne</div>
+                </div>
+              </div>
+
+              <div class="row-wrap" style="margin-top: 0.25rem;">
+                <button id="btn-s1-goto-puzzle" class="btn btn-primary">Zum Einstiegs-Puzzle: Viererlei Schweine →</button>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-hud-top">
+                <span class="stage-tag">3D-KOMPLEXITÄTSSKULPTUR</span>
+                <div class="segmented" role="group" aria-label="P gegen NP Modus">
+                  <button class="seg-btn is-active" data-s1-mode="pneq">P ≠ NP (Heute)</button>
+                  <button class="seg-btn is-danger" data-s1-mode="peq">P = NP (Kollaps)</button>
+                </div>
+              </div>
+              <div class="stage-canvas-wrap">
+                <canvas id="canvas-slide-1"></canvas>
+              </div>
+              <div class="stage-hud-bottom">
+                <span id="s1-stage-caption">Blauer Kern (P) innerhalb der großen Suchraum-Schale (NP).</span>
+                <span class="stage-hint">Ziehen zum Drehen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: VIERERLEI SCHWEINE INTERAKTIVES PUZZLE -->
+      <section class="slide" data-slide="1" aria-label="Folie 2: Viererlei Schweine Puzzle">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="kicker">02 / INTERAKTIVES EINSTIEGS-PUZZLE</div>
+              <h2>Viererlei Schweine — Knobelt zuerst selbst!</h2>
+            </div>
+            <div class="row-wrap">
+              <span id="puzzle-match-badge" class="badge badge-np">0 / 12 Kanten passen</span>
+              <button id="btn-puzzle-flip" class="btn">3D-Abstraktion (Bilder ⇄ Modell)</button>
+            </div>
+          </div>
+
+          <div class="puzzle-layout">
+            <div class="puzzle-stage-3d">
+              <div id="puzzle-board-wrap" class="puzzle-board-wrap">
+                <div id="puzzle-grid-3x3" class="puzzle-grid-3x3"></div>
+                <div id="puzzle-seams" class="puzzle-seams" aria-hidden="true"></div>
+              </div>
+              <p class="small muted" style="margin-top: 0.85rem; text-align: center;">
+                Klicken = Kachel wählen &amp; tauschen · Rechtsklick oder Taste <span class="mono">R</span> = 90° drehen · Grüne Punkte = Kante passt
+              </p>
+            </div>
+
+            <div class="stack">
+              <div class="panel panel-tight">
+                <div class="panel-header-row">
+                  <h3>Kurs-Aufgabe (1–2 Minuten)</h3>
+                  <span class="badge badge-gold">Einstieg im Kurs</span>
+                </div>
+                <p class="small muted">
+                  Legt die 9 Karten so zu einem 3×3-Quadrat zusammen, dass an jeder der 12 inneren Kanten immer <strong>Kopf (+)</strong> und <strong>Hinterteil (−)</strong> derselben Schweineart exakt zusammenpassen.
+                </p>
+
+                <div class="timer-box">
+                  <div>
+                    <div class="small muted">Knobel-Timer</div>
+                    <div id="puzzle-timer-digits" class="timer-digits">2:00</div>
+                  </div>
+                  <div class="row-wrap">
+                    <button id="btn-timer-toggle" class="btn btn-primary btn-sm">Start (2 Min)</button>
+                    <button id="btn-timer-reset" class="btn btn-sm">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel panel-tight">
+                <div class="panel-header-row">
+                  <h3>Interaktive Steuerung</h3>
+                  <button id="btn-open-worksheet" class="btn btn-sm">Arbeitsblatt-Vorlage</button>
+                </div>
+                <div class="row-wrap">
+                  <button id="btn-puzzle-rotate" class="btn btn-sm">↻ 90° drehen (R)</button>
+                  <button id="btn-puzzle-shuffle" class="btn btn-sm">Mischen</button>
+                  <button id="btn-puzzle-original" class="btn btn-sm">Original</button>
+                  <button id="btn-puzzle-hint" class="btn btn-gold btn-sm">Tipp (1 Karte)</button>
+                  <button id="btn-puzzle-solve" class="btn btn-emerald btn-sm">Lösung zeigen</button>
+                </div>
+
+                <div class="legend-grid">
+                  <div class="legend-item"><span class="legend-swatch" style="background:#d84f70"></span><span><strong>R</strong> Rosa (+ Kopf / − Po)</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#272c36"></span><span><strong>S</strong> Gefleckt (+ / −)</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#9c6127"></span><span><strong>W</strong> Wild/Gestreift (+ / −)</span></div>
+                  <div class="legend-item"><span class="legend-swatch" style="background:#1f8377"></span><span><strong>G</strong> Gepunktet (+ / −)</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: VOM PUZZLE ZUM ALGORITHMUS & LAUFZEIT-EXPLOSION -->
+      <section class="slide" data-slide="2" aria-label="Folie 3: Algorithmus und Laufzeit-Explosion">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="kicker">03 / ABSTRAKTION &amp; LAUFZEIT-EXPLOSION</div>
+              <h2>Vom Puzzle-Tisch zum Algorithmus: 9 vs. 100 Teile</h2>
+            </div>
+            <span class="badge badge-np">NP-vollständig (Edge-Matching)</span>
+          </div>
+
+          <div class="split-grid">
+            <div class="stack">
+              <div class="panel panel-tight">
+                <div class="panel-header-row">
+                  <h3>1. Abstraktion &amp; Live-Backtracking (3×3)</h3>
+                  <button id="btn-toggle-code" class="btn btn-sm">Pseudocode / JS</button>
+                </div>
+                <p class="small muted">
+                  Ohne Bilder wird jede Karte zum Zahlentupel <span class="mono">(O, R, U, L)</span>. Passen zwei Nachbarn nicht (<span class="mono">A + B ≠ 0</span>), geht der Algorithmus einen Schritt zurück (<strong>Backtracking</strong>).
+                </p>
+
+                <div class="mini-board-wrap">
+                  <div id="mini-solver-board" class="mini-grid-3x3"></div>
+                  <div class="solver-metrics">
+                    <div class="metric-chip">
+                      <div class="k">Geprüfte Schritte</div>
+                      <div id="solver-steps" class="v">0</div>
+                    </div>
+                    <div class="metric-chip">
+                      <div class="k">Backtracks</div>
+                      <div id="solver-backtracks" class="v">0</div>
+                    </div>
+                    <div class="metric-chip" style="grid-column: 1 / -1;">
+                      <div class="k">Zustand</div>
+                      <div id="solver-status" class="v" style="font-size: 0.84rem;">Bereit</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row-wrap">
+                  <button id="btn-solver-toggle" class="btn btn-primary btn-sm">Backtracking starten</button>
+                  <button id="btn-solver-reset" class="btn btn-sm">Reset</button>
+                  <div class="segmented" role="group" aria-label="Solver Geschwindigkeit">
+                    <button class="seg-btn" data-solver-speed="slow">Langsam</button>
+                    <button class="seg-btn is-active" data-solver-speed="normal">Normal</button>
+                    <button class="seg-btn" data-solver-speed="turbo">Turbo</button>
+                  </div>
+                </div>
+
+                <pre id="solver-code-drawer" class="code-drawer" hidden>function solve(pos) {
+  if (pos === n * n) return true; // Fertig!
+  for (const tile of unusedTiles) {
+    for (const rot of [0, 1, 2, 3]) {
+      if (fitsTop(pos, tile, rot) &amp;&amp; fitsLeft(pos, tile, rot)) {
+        place(pos, tile, rot);
+        if (solve(pos + 1)) return true; // Rekursion
+        remove(pos);                     // Backtrack!
+      }
+    }
+  }
+  return false;
+}</pre>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="panel panel-tight">
+                <div class="panel-header-row">
+                  <h3>2. Was passiert bei 100 Teilen (10×10)?</h3>
+                  <span id="scale-label" class="badge badge-p">3×3 (9 Teile)</span>
+                </div>
+
+                <div class="slider-row">
+                  <input id="scale-slider" type="range" min="2" max="10" value="3" aria-label="Puzzle Rastergröße n mal n" />
+                  <button id="btn-scale-3" class="btn btn-sm is-active">3×3 (9)</button>
+                  <button id="btn-scale-10" class="btn btn-danger btn-sm">10×10 (100)</button>
+                </div>
+
+                <div class="solver-metrics">
+                  <div class="metric-chip">
+                    <div class="k">Überprüfen (P) · 2n(n−1)</div>
+                    <div id="scale-verify-val" class="v" style="color: var(--verify-emerald);">12 Kanten</div>
+                  </div>
+                  <div class="metric-chip">
+                    <div class="k">Alle Kombinationen · (n²)!·4^(n²)</div>
+                    <div id="scale-bruteforce-val" class="v" style="color: var(--np-red);">9,51 × 10¹⁰</div>
+                  </div>
+                </div>
+                <p id="scale-universe-note" class="small muted">
+                  Bei 3×3 wirkt Brute-Force noch überschaubar — ziehe den Regler auf 10×10 (100 Teile)!
+                </p>
+              </div>
+
+              <div class="stage-card" style="min-height: 240px;">
+                <div class="stage-hud-top">
+                  <span class="stage-tag">3D-SKALIERUNGSMODELL (P vs. NP)</span>
+                  <span class="stage-hint">Ziehen zum Drehen</span>
+                </div>
+                <div class="stage-canvas-wrap" style="min-height: 195px;">
+                  <canvas id="canvas-slide-3"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: VERGLEICHEN STATT RECHNEN (P vs. NP) -->
+      <section class="slide" data-slide="3" aria-label="Folie 4: Vergleichen statt Rechnen">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="kicker">04 / VERGLEICHEN STATT RECHNEN</div>
+              <h2>Klasse P (schnell lösbar) vs. Klasse NP (schnell überprüfbar)</h2>
+            </div>
+            <div class="row-wrap">
+              <span id="sort-steps-badge" class="badge badge-p">P: Sortieren in O(n log n)</span>
+              <span id="np-mode-badge" class="badge badge-np">NP: Suchen O(2ⁿ)</span>
+            </div>
+          </div>
+
+          <div class="split-grid wide-left">
+            <div class="stage-card">
+              <div class="stage-hud-top">
+                <div class="row-wrap">
+                  <button id="btn-sort-start" class="btn btn-primary btn-sm">▶ Sortieren starten (P)</button>
+                  <button id="btn-sort-reset" class="btn btn-sm">Mischen</button>
+                </div>
+                <div class="segmented" role="group" aria-label="NP Baum Modus">
+                  <button class="seg-btn is-active is-danger" data-np-mode="solve">NP: Lösen (Suchen)</button>
+                  <button class="seg-btn is-emerald" data-np-mode="verify">NP: Überprüfen (1 Pfad)</button>
+                </div>
+              </div>
+              <div class="stage-canvas-wrap">
+                <canvas id="canvas-slide-4"></canvas>
+              </div>
+              <div class="stage-hud-bottom">
+                <span>Links: 3D-Sortierbalken (P) · Rechts: 3D-Entscheidungsbaum (NP-Suche vs. 1-Pfad-Check)</span>
+                <span class="stage-hint">Ziehen zum Drehen</span>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="panel panel-tight">
+                <h3>Der Kernunterschied auf einen Blick</h3>
+                <p class="small muted">
+                  <strong>P (Polynomiell):</strong> Direkter Bauplan zum Ziel. Beim Sortieren (<span class="mono">O(n log n)</span>) wächst der Aufwand moderat — 1.000 Zahlen sind in Millisekunden sortiert.
+                </p>
+                <p class="small muted">
+                  <strong>NP (Nichtdeterministisch Polynomiell):</strong> Wir kennen oft keinen direkten Bauplan — aber <em>liegt eine fertige Lösung vor</em>, reicht kurzes Vergleichen (<span class="mono">O(n)</span> / <span class="mono">O(n²)</span>)!
+                </p>
+              </div>
+
+              <div class="panel panel-tight">
+                <div class="panel-header-row">
+                  <h3>Beispiel Sudoku: Überprüfen in 1 Sekunde</h3>
+                  <span id="sudoku-status" class="badge badge-ok">Bereit zum Prüfen</span>
+                </div>
+                <div class="row-wrap" style="align-items: center; gap: 1rem;">
+                  <div id="sudoku-grid" class="sudoku-grid" aria-label="4 mal 4 Mini-Sudoku"></div>
+                  <div class="stack" style="flex: 1; gap: 0.45rem;">
+                    <button id="btn-sudoku-verify" class="btn btn-emerald btn-sm">Lösung in 1 Sekunde prüfen</button>
+                    <button id="btn-sudoku-corrupt" class="btn btn-sm">Fehler einbauen</button>
+                    <p class="small muted">
+                      4 Zeilen + 4 Spalten + 4 Blöcke abhaken dauert nur Augenblicke — das Finden aus wenigen Vorgaben kann extrem lange dauern!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: LANDKARTE DER KOMPLEXITÄT -->
+      <section class="slide" data-slide="4" aria-label="Folie 5: Landkarte der Komplexität">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="kicker">05 / DIE LANDKARTE DER KOMPLEXITÄT</div>
+              <h2>P, NP und der Schlüssel „NP-vollständig“</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Komplexitäts-Weltbild">
+              <button class="seg-btn is-active" data-map-world="pneq">Welt A: P ≠ NP (vermutet)</button>
+              <button class="seg-btn is-danger" data-map-world="peq">Welt B: P = NP</button>
+            </div>
+          </div>
+
+          <div class="split-grid wide-right">
+            <div class="stack">
+              <div class="panel">
+                <h3>1. Klasse P (Blauer Kern)</h3>
+                <p class="small muted">
+                  Schnell lösbar und schnell prüfbar. Beispiele: <strong>Listen sortieren</strong>, <strong>kürzesten Weg finden</strong> (Navi / Dijkstra), Addition und Multiplikation.
+                </p>
+              </div>
+
+              <div class="panel">
+                <h3>2. Klasse NP (Rote Sphäre)</h3>
+                <p class="small muted">
+                  Jede Lösung ist schnell überprüfbar — enthält ganz P plus Probleme, für die wir bisher nur langsame Suchverfahren kennen (z.B. <strong>Passwort-Hash</strong>).
+                </p>
+              </div>
+
+              <div class="panel">
+                <h3>3. NP-vollständig (Goldene Krone)</h3>
+                <p id="s5-world-desc" class="small muted">
+                  Die härtesten Probleme in NP (<strong>Viererlei Schweine</strong>, <strong>Sudoku</strong>, <strong>Flugrouten / TSP</strong>). Findet jemand für <em>ein einziges</em> von ihnen einen schnellen P-Algorithmus, fallen alle gleichzeitig — und <strong>P = NP</strong> ist bewiesen!
+                </p>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-hud-top">
+                <span class="stage-tag">3D-SPHÄRENMODELL P ⊆ NP</span>
+                <span class="stage-hint">Ziehen zum Drehen · Welt A/B umschalten</span>
+              </div>
+              <div class="stage-canvas-wrap">
+                <canvas id="canvas-slide-5"></canvas>
+              </div>
+              <div class="stage-hud-bottom">
+                <span>Blau: P · Rot: NP · Gold: NP-vollständig (u.a. Viererlei Schweine &amp; Sudoku)</span>
+                <span class="mono">1.000.000 $ Frage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: DAS PASSWORT-BEISPIEL (EXPONENTIELLES WACHSTUM) -->
+      <section class="slide" data-slide="5" aria-label="Folie 6: Das Passwort-Beispiel">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="kicker">06 / SCHWERPUNKT: EXPONENTIELLES WACHSTUM</div>
+              <h2>Das Passwort-Beispiel: Ein einziges Zeichen lässt die Zeit explodieren</h2>
+            </div>
+            <span id="pw-length-badge" class="badge badge-p">Länge: 6 Zeichen</span>
+          </div>
+
+          <div class="split-grid">
+            <div class="stack">
+              <div class="panel panel-tight">
+                <div class="pw-input-row">
+                  <input id="pw-input" class="pw-text-input" type="text" maxlength="16" value="Kaffee" aria-label="Passwort eingeben" />
+                  <button id="btn-pw-minus" class="btn">− 1 Zeichen</button>
+                  <button id="btn-pw-plus" class="btn btn-danger">+ 1 Zeichen</button>
+                </div>
+
+                <div class="row-wrap" style="justify-content: space-between;">
+                  <label class="small muted" for="pw-charset-select">Zeichensatz:</label>
+                  <select id="pw-charset-select" class="btn btn-sm" style="font-family: var(--font-mono);">
+                    <option value="26">Nur Kleinbuchstaben a–z (26)</option>
+                    <option value="52" selected>Groß + Klein a–zA–Z (52)</option>
+                    <option value="62">Buchstaben + Ziffern (62)</option>
+                    <option value="94">Alle Tastaturzeichen + Sonderz. (94)</option>
+                  </select>
+                </div>
+
+                <!-- 3D Mechanical Vault Cylinder Lock -->
+                <div id="vault-box" class="vault-box">
+                  <div class="vault-header">
+                    <div class="vault-shackle-wrap">
+                      <div class="vault-lock-icon" aria-hidden="true">
+                        <div class="shackle-arch"></div>
+                        <div class="lock-body"></div>
+                      </div>
+                      <div>
+                        <div class="small" style="font-weight: 700;">3D-Passwort-Tresor</div>
+                        <div id="vault-status" class="small" style="color: #94a3b8;">Gesichert · Brute-Force läuft gegen Wand</div>
+                      </div>
+                    </div>
+                    <span id="vault-mult-pop" class="mult-pop">× 52 pro +1 Zeichen</span>
+                  </div>
+
+                  <div id="vault-cylinders" class="vault-cylinders"></div>
+                </div>
+
+                <div class="solver-metrics" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                  <div class="metric-chip">
+                    <div class="k">Möglichkeiten (cᴸ)</div>
+                    <div id="pw-combos-val" class="v" style="color: var(--p-blue);">1,98 × 10¹⁰</div>
+                  </div>
+                  <div class="metric-chip">
+                    <div class="k">Knackzeit (10 Mrd./s)</div>
+                    <div id="pw-cracktime-val" class="v" style="color: var(--np-red);">2,0 Sek.</div>
+                  </div>
+                  <div class="metric-chip">
+                    <div class="k">Überprüfen (Hash)</div>
+                    <div id="pw-verify-val" class="v" style="color: var(--verify-emerald);">1 Schritt</div>
+                  </div>
+                </div>
+
+                <div class="row-wrap">
+                  <button id="btn-pw-verify" class="btn btn-emerald btn-sm">Prüfen (P: 1 Hash)</button>
+                  <button id="btn-pw-bruteforce" class="btn btn-sm">Brute-Force starten</button>
+                  <button id="btn-pw-pnp" class="btn btn-danger btn-sm">Wenn P = NP wäre!</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-hud-top">
+                <span class="stage-tag">3D-EXPONENTIALTREPPE</span>
+                <div class="segmented" role="group" aria-label="Skala umschalten">
+                  <button class="seg-btn is-active is-danger" data-pw-scale="linear">Linear (Schock)</button>
+                  <button class="seg-btn" data-pw-scale="log">Logarithmisch</button>
+                </div>
+              </div>
+              <div class="stage-canvas-wrap">
+                <canvas id="canvas-slide-6"></canvas>
+              </div>
+              <div class="stage-hud-bottom">
+                <span>Jedes +1 Zeichen vervielfacht die Suchzeit um den Faktor des Zeichensatzes!</span>
+                <span class="stage-hint">Ziehen zum Drehen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: DIE KONSEQUENZEN VON P = NP -->
+      <section class="slide" data-slide="6" aria-label="Folie 7: Die Konsequenzen">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="kicker">07 / DIE KONSEQUENZEN</div>
+              <h2>Was passiert, wenn morgen jemand P = NP beweist?</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Realitäts-Umschalter">
+              <button class="seg-btn is-active" data-s7-world="pneq">Heute: P ≠ NP</button>
+              <button class="seg-btn is-danger" data-s7-world="peq">Morgen: P = NP!</button>
+            </div>
+          </div>
+
+          <div class="split-grid wide-left">
+            <div id="s7-stage-card" class="stage-card">
+              <div class="stage-hud-top">
+                <span class="stage-tag">3D-GLOBUS DER DIGITALEN WELT</span>
+                <span id="s7-world-badge" class="badge badge-ok">Schutzschilde aktiv</span>
+              </div>
+              <div class="stage-canvas-wrap">
+                <canvas id="canvas-slide-7"></canvas>
+              </div>
+              <div class="stage-hud-bottom">
+                <span>Schalte oben zwischen „Heute“ und „Morgen: P = NP!“ um.</span>
+                <span class="stage-hint">Ziehen zum Drehen</span>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="consequence-grid">
+                <div class="flip-card" role="button" tabindex="0">
+                  <div class="flip-card-inner">
+                    <div class="flip-face">
+                      <span class="flip-kind is-risk">Risiko 01</span>
+                      <div class="flip-title">Passwörter &amp; Online-Banking</div>
+                      <div class="flip-sub">Klicken für Details →</div>
+                    </div>
+                    <div class="flip-face flip-face-back">
+                      <span class="flip-kind is-risk">Sofort knackbar</span>
+                      <div class="flip-sub">Jeder Hash-Schutz (Passwörter, Bank-TAN, RSA) lässt sich wie ein einfaches Rätsel direkt rückwärts lösen.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flip-card" role="button" tabindex="0">
+                  <div class="flip-card-inner">
+                    <div class="flip-face">
+                      <span class="flip-kind is-chance">Chance 01</span>
+                      <div class="flip-title">Krankheiten schneller heilen</div>
+                      <div class="flip-sub">Klicken für Details →</div>
+                    </div>
+                    <div class="flip-face flip-face-back">
+                      <span class="flip-kind is-chance">Medizin-Revolution</span>
+                      <div class="flip-sub">Proteinfaltung &amp; Wirkstoff-Design werden exakt berechenbar — maßgeschneiderte Medikamente statt jahrelangem Ausprobieren.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flip-card" role="button" tabindex="0">
+                  <div class="flip-card-inner">
+                    <div class="flip-face">
+                      <span class="flip-kind is-risk">Risiko 02</span>
+                      <div class="flip-title">HTTPS, Chats &amp; Privatsphäre</div>
+                      <div class="flip-sub">Klicken für Details →</div>
+                    </div>
+                    <div class="flip-face flip-face-back">
+                      <span class="flip-kind is-risk">Gläsernes Netz</span>
+                      <div class="flip-sub">Moderne Public-Key-Verschlüsselung im Internet bricht zusammen, weil Geheimschlüssel in Sekundenschnelle berechnet werden.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flip-card" role="button" tabindex="0">
+                  <div class="flip-card-inner">
+                    <div class="flip-face">
+                      <span class="flip-kind is-chance">Chance 02</span>
+                      <div class="flip-title">Perfekte Flugpläne &amp; Logistik</div>
+                      <div class="flip-sub">Klicken für Details →</div>
+                    </div>
+                    <div class="flip-face flip-face-back">
+                      <span class="flip-kind is-chance">Optimale Routen</span>
+                      <div class="flip-sub">Weltweite Flugrouten, Lieferketten und Stromnetze laufen mit mathematischer Perfektion — weniger Kerosin und CO₂.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flip-card" role="button" tabindex="0">
+                  <div class="flip-card-inner">
+                    <div class="flip-face">
+                      <span class="flip-kind is-risk">Risiko 03</span>
+                      <div class="flip-title">Krypto &amp; Digitale Signaturen</div>
+                      <div class="flip-sub">Klicken für Details →</div>
+                    </div>
+                    <div class="flip-face flip-face-back">
+                      <span class="flip-kind is-risk">Vertrauen weg</span>
+                      <div class="flip-sub">Digitale Signaturen, Software-Updates und Blockchains wären fälschbar — nur echte Zufallspads oder Quantenphysik blieben sicher.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flip-card" role="button" tabindex="0">
+                  <div class="flip-card-inner">
+                    <div class="flip-face">
+                      <span class="flip-kind is-chance">Chance 03</span>
+                      <div class="flip-title">Forschung, Klima &amp; KI</div>
+                      <div class="flip-sub">Klicken für Details →</div>
+                    </div>
+                    <div class="flip-face flip-face-back">
+                      <span class="flip-kind is-chance">Mathe-Sprung</span>
+                      <div class="flip-sub">Mathematische Beweise, Materialforschung für Akkus und komplexe Klimasimulationen könnten automatisch gelöst werden.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel panel-tight">
+                <p class="small muted">
+                  <strong>Wissenschaftliche Feinheit:</strong> Selbst bei einem Beweis von <span class="mono">P = NP</span> zählt die Praxis — ein Algorithmus mit Laufzeit <span class="mono">n¹⁰⁰</span> wäre theoretisch in P, aber praktisch immer noch unbrauchbar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: FAZIT & LIVE-KLASSEN-ABSTIMMUNG -->
+      <section class="slide" data-slide="7" aria-label="Folie 8: Fazit und Klassen-Abstimmung">
+        <div class="slide-inner">
+          <div class="slide-header">
+            <div>
+              <div class="kicker">08 / FAZIT &amp; KURSDISKUSSION</div>
+              <h2>Was wir heute mitnehmen — und eure Meinung!</h2>
+            </div>
+            <span id="vote-total-label" class="badge badge-p">0 Stimmen abgegeben</span>
+          </div>
+
+          <div class="split-grid">
+            <div class="stack">
+              <div class="summary-list">
+                <div class="summary-row">
+                  <span class="summary-num">01</span>
+                  <div>
+                    <strong>1.000.000 $-Frage:</strong> Ist schnelles Überprüfen (<span class="mono">NP</span>) genauso leicht wie schnelles Finden (<span class="mono">P</span>)?
+                  </div>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-num">02</span>
+                  <div>
+                    <strong>Viererlei Schweine:</strong> Bei 9 Karten noch per Backtracking lösbar — bei 100 Karten (<span class="mono">10×10</span>) übersteigen die Möglichkeiten die Zahl der Atome im Universum (<span class="mono">10²¹⁸ &gt; 10⁸⁰</span>).
+                  </div>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-num">03</span>
+                  <div>
+                    <strong>Vergleichen statt Rechnen &amp; Passwörter:</strong> Eine fertige Lösung prüfen dauert Bruchteile einer Sekunde; Suchen wächst mit jedem Zeichen um den vollen Faktor des Zeichensatzes.
+                  </div>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-num">04</span>
+                  <div>
+                    <strong>Die große Zwickmühle:</strong> <span class="mono">P = NP</span> zerstört Verschlüsselung, revolutioniert aber Medizin, Wissenschaft und Logistik.
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel panel-tight">
+                <h3>Klassen-Abstimmung: Was würdet ihr euch wünschen?</h3>
+                <div class="row-wrap">
+                  <button id="btn-vote-peq" class="btn btn-emerald">+1 für P = NP (Heilung &amp; Perfektion)</button>
+                  <button id="btn-vote-pneq" class="btn btn-primary">+1 für P ≠ NP (Sicherheit &amp; Datenschutz)</button>
+                  <button id="btn-vote-reset" class="btn btn-sm">Zurücksetzen</button>
+                </div>
+                <div class="row-wrap small muted" style="gap: 1.25rem;">
+                  <span>P = NP: <strong id="vote-peq-count" class="mono">0</strong></span>
+                  <span>P ≠ NP: <strong id="vote-pneq-count" class="mono">0</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-card">
+              <div class="stage-hud-top">
+                <span class="stage-tag">3D-ABSTIMMUNGS-MONUMENT</span>
+                <span class="stage-hint">Live im Kurs klicken · Ziehen zum Drehen</span>
+              </div>
+              <div class="stage-canvas-wrap">
+                <canvas id="canvas-slide-8"></canvas>
+              </div>
+              <div class="stage-hud-bottom">
+                <span>Grün: Hoffnung auf Durchbruch (P = NP) · Blau: Schutz unserer Daten (P ≠ NP)</span>
+                <span class="mono">Vielen Dank!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Overview Modal -->
+  <div id="overview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Folienübersicht">
+    <div class="modal-card">
+      <div class="panel-header-row">
+        <h3>Folien-Übersicht (Taste O)</h3>
+        <button id="btn-close-overview" class="btn btn-sm">Schließen (Esc)</button>
+      </div>
+      <div id="overview-grid" class="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- Worksheet Modal -->
+  <div id="worksheet-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Arbeitsblatt Viererlei Schweine">
+    <div class="modal-card">
+      <div class="panel-header-row no-print">
+        <h3>Original-Arbeitsblatt: Viererlei Schweine</h3>
+        <div class="row-wrap">
+          <button id="btn-print-worksheet" class="btn btn-primary btn-sm">Drucken</button>
+          <button id="btn-close-worksheet" class="btn btn-sm">Schließen</button>
+        </div>
+      </div>
+      <img src="assets/viererlei_schweine_original.png" alt="Arbeitsblatt Viererlei Schweine" class="worksheet-img" />
+    </div>
+  </div>
+
+  <!-- Presenter Notes Drawer -->
+  <aside id="notes-drawer" class="notes-drawer" aria-label="Vortragsnotizen">
+    <div class="panel-header-row">
+      <strong id="notes-slide-title" style="font-size: 0.9rem;">Vortragsnotizen</strong>
+      <button id="btn-close-notes" class="btn btn-sm" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2);">✕</button>
+    </div>
+    <div id="notes-body" class="notes-body"></div>
+  </aside>
+
+  <script src="js/engine3d.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
